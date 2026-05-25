@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医院预约系统 - 数据流图 (DFD)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; padding: 30px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  h1 { text-align: center; color: #1a1a2e; margin-bottom: 8px; font-size: 24px; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+  .diagram-wrapper {
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 30px; margin-bottom: 30px;
+  }
+  .diagram-wrapper h2 {
+    font-size: 18px; color: #1a1a2e; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 2px solid #4a90d9;
+  }
+  .diagram-wrapper h2 span {
+    background: #4a90d9; color: #fff; padding: 2px 10px;
+    border-radius: 4px; font-size: 13px; margin-left: 8px; vertical-align: middle;
+  }
+  svg { display: block; margin: 0 auto; }
+  .requirements {
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08); padding: 25px 30px; margin-bottom: 30px;
+  }
+  .requirements h3 { font-size: 16px; color: #1a1a2e; margin-bottom: 12px; }
+  .requirements ul { list-style: disc; padding-left: 20px; color: #444; line-height: 1.8; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; color: #444; margin-top: 8px; }
+  td { padding: 10px 12px; border: 1px solid #e0e0e0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>医院预约系统 — 数据流图</h1>
+<p class="subtitle">软件设计师考试 · DFD 功能建模</p>
+
+<div class="requirements">
+  <h3>系统需求描述</h3>
+  <ul>
+    <li>患者可以查看医院发布的<strong>专家特长介绍</strong>及其<strong>就诊时间</strong></li>
+    <li>系统<strong>记录患者信息</strong></li>
+    <li>患者<strong>预约特定时间就诊</strong></li>
+  </ul>
+</div>
+
+<!-- ============ 顶层 DFD ============ -->
+<div class="diagram-wrapper">
+  <h2>顶层数据流图（上下文图）<span>Top-Level DFD</span></h2>
+
+  <svg viewBox="0 0 900 280" width="100%" height="280">
+    <defs>
+      <marker id="t1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#4a90d9"/>
+      </marker>
+      <marker id="t2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#e67e22"/>
+      </marker>
+      <marker id="t3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#27ae60"/>
+      </marker>
+    </defs>
+
+    <!-- E1 患者 -->
+    <rect x="40" y="90" width="140" height="70" rx="4" fill="#fff" stroke="#333" stroke-width="2.2"/>
+    <text x="110" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">患者</text>
+    <text x="110" y="142" text-anchor="middle" font-size="11" fill="#888">E1 (外部实体)</text>
+
+    <!-- E2 医院管理员 -->
+    <rect x="720" y="90" width="140" height="70" rx="4" fill="#fff" stroke="#333" stroke-width="2.2"/>
+    <text x="790" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">医院管理员</text>
+    <text x="790" y="142" text-anchor="middle" font-size="11" fill="#888">E2 (外部实体)</text>
+
+    <!-- P0 -->
+    <circle cx="450" cy="125" r="70" fill="#e8f4fd" stroke="#4a90d9" stroke-width="2.5"/>
+    <text x="450" y="116" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a1a2e">P0</text>
+    <text x="450" y="137" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">医院预约系统</text>
+
+    <!-- 数据流 -->
+    <line x1="180" y1="108" x2="380" y2="108" stroke="#4a90d9" stroke-width="2" marker-end="url(#t1)"/>
+    <text x="280" y="100" text-anchor="middle" font-size="12" fill="#4a90d9">查看专家信息请求</text>
+
+    <line x1="380" y1="122" x2="180" y2="122" stroke="#4a90d9" stroke-width="2" marker-end="url(#t1)"/>
+    <text x="280" y="136" text-anchor="middle" font-size="12" fill="#4a90d9">专家特长介绍、就诊时间</text>
+
+    <line x1="180" y1="142" x2="380" y2="142" stroke="#e67e22" stroke-width="2" marker-end="url(#t2)"/>
+    <text x="280" y="155" text-anchor="middle" font-size="12" fill="#e67e22">预约请求、患者信息</text>
+
+    <line x1="380" y1="156" x2="180" y2="156" stroke="#e67e22" stroke-width="2" marker-end="url(#t2)"/>
+    <text x="280" y="170" text-anchor="middle" font-size="12" fill="#e67e22">预约结果反馈</text>
+
+    <line x1="720" y1="118" x2="520" y2="108" stroke="#27ae60" stroke-width="2" marker-end="url(#t3)"/>
+    <text x="620" y="100" text-anchor="middle" font-size="12" fill="#27ae60">发布专家信息</text>
+
+    <!-- 图例 -->
+    <g transform="translate(60, 220)">
+      <rect x="0" y="0" width="34" height="20" rx="2" fill="#fff" stroke="#333" stroke-width="1.8"/>
+      <text x="42" y="15" font-size="11" fill="#555">外部实体</text>
+      <circle cx="155" cy="10" r="11" fill="#e8f4fd" stroke="#4a90d9" stroke-width="1.8"/>
+      <text x="175" y="15" font-size="11" fill="#555">加工/处理</text>
+      <line x1="280" y1="10" x2="312" y2="10" stroke="#4a90d9" stroke-width="1.8" marker-end="url(#t1)"/>
+      <text x="322" y="15" font-size="11" fill="#555">数据流</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ 0层 DFD ============ -->
+<div class="diagram-wrapper">
+  <h2>0 层数据流图<span>Level-0 DFD</span></h2>
+
+  <svg viewBox="0 0 1050 720" width="100%" height="720">
+    <defs>
+      <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#4a90d9"/>
+      </marker>
+      <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#e67e22"/>
+      </marker>
+      <marker id="a3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#27ae60"/>
+      </marker>
+      <marker id="a4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#8e44ad"/>
+      </marker>
+    </defs>
+
+    <!-- ============================================ -->
+    <!-- 列布局: E1 | P1/P2/P3 |  间隔  | D1/D2/D3 | E2  -->
+    <!-- X:   50  |    280    |        |    600    | 860 -->
+    <!-- 关键: P1→P3 和 P3→P1 绕右侧，加宽到 D 列右边 -->
+    <!-- 所有文字标签与线段留足间距，避免重叠            -->
+    <!-- ============================================ -->
+
+    <!-- ===== E1 患者（左侧纵贯） ===== -->
+    <rect x="40" y="140" width="120" height="420" rx="4" fill="#fff" stroke="#333" stroke-width="2.2"/>
+    <text x="100" y="340" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">患 者</text>
+    <text x="100" y="362" text-anchor="middle" font-size="11" fill="#888">E1 (外部实体)</text>
+
+    <!-- ===== E2 医院管理员（右上角） ===== -->
+    <rect x="860" y="90" width="140" height="60" rx="4" fill="#fff" stroke="#333" stroke-width="2.2"/>
+    <text x="930" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">医院管理员</text>
+    <text x="930" y="135" text-anchor="middle" font-size="11" fill="#888">E2 (外部实体)</text>
+
+    <!-- ===== 加工（纵向三行） ===== -->
+    <!-- P1 第1行 y=180 -->
+    <circle cx="280" cy="180" r="55" fill="#e8f4fd" stroke="#4a90d9" stroke-width="2.5"/>
+    <text x="280" y="171" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">P1</text>
+    <text x="280" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">查看专家信息</text>
+
+    <!-- P2 第2行 y=360 -->
+    <circle cx="280" cy="360" r="55" fill="#e8f4fd" stroke="#4a90d9" stroke-width="2.5"/>
+    <text x="280" y="351" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">P2</text>
+    <text x="280" y="370" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">记录患者信息</text>
+
+    <!-- P3 第3行 y=540 -->
+    <circle cx="280" cy="540" r="55" fill="#e8f4fd" stroke="#4a90d9" stroke-width="2.5"/>
+    <text x="280" y="531" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">P3</text>
+    <text x="280" y="550" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">预约就诊</text>
+
+    <!-- ===== 数据存储（右侧，与加工同行） ===== -->
+    <!-- D1 第1行 -->
+    <g transform="translate(600, 160)">
+      <rect x="0" y="0" width="120" height="42" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
+      <line x1="0" y1="8" x2="120" y2="8" stroke="#333" stroke-width="1.2"/>
+      <text x="60" y="28" text-anchor="middle" font-size="12" fill="#333">D1 专家信息表</text>
+    </g>
+
+    <!-- D2 第2行 -->
+    <g transform="translate(600, 340)">
+      <rect x="0" y="0" width="120" height="42" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
+      <line x1="0" y1="8" x2="120" y2="8" stroke="#333" stroke-width="1.2"/>
+      <text x="60" y="28" text-anchor="middle" font-size="12" fill="#333">D2 患者信息表</text>
+    </g>
+
+    <!-- D3 第3行 -->
+    <g transform="translate(600, 520)">
+      <rect x="0" y="0" width="120" height="42" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
+      <line x1="0" y1="8" x2="120" y2="8" stroke="#333" stroke-width="1.2"/>
+      <text x="60" y="28" text-anchor="middle" font-size="12" fill="#333">D3 预约记录表</text>
+    </g>
+
+    <!-- ============================================ -->
+    <!-- 第1行: E1 ↔ P1 ↔ D1                          -->
+    <!-- ============================================ -->
+
+    <!-- E1 → P1 (查看请求) -->
+    <line x1="160" y1="172" x2="225" y2="172" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
+    <text x="192" y="164" text-anchor="middle" font-size="11" fill="#4a90d9">查看请求</text>
+
+    <!-- P1 → E1 (专家信息返回) -->
+    <line x1="225" y1="188" x2="160" y2="188" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
+    <text x="192" y="202" text-anchor="middle" font-size="11" fill="#4a90d9">专家特长、就诊时间</text>
+
+    <!-- P1 → D1 (查询) -->
+    <line x1="335" y1="170" x2="600" y2="175" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
+    <text x="468" y="162" text-anchor="middle" font-size="11" fill="#4a90d9">查询/写入专家信息</text>
+
+    <!-- D1 → P1 (返回数据) -->
+    <line x1="600" y1="190" x2="335" y2="195" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
+    <text x="468" y="208" text-anchor="middle" font-size="11" fill="#4a90d9">专家数据</text>
+
+    <!-- ============================================ -->
+    <!-- E2 → P1 (管理员发布，线路在 D1 上方)          -->
+    <!-- ============================================ -->
+
+    <!-- E2 → P1: 从 E2 左下出发，走 y=115, 在 D1 上方 -->
+    <line x1="860" y1="115" x2="335" y2="140" stroke="#27ae60" stroke-width="2" marker-end="url(#a3)"/>
+    <text x="580" y="123" text-anchor="middle" font-size="11" fill="#27ae60">发布专家信息</text>
+
+    <!-- ============================================ -->
+    <!-- 第2行: E1 → P2 ↔ D2                          -->
+    <!-- ============================================ -->
+
+    <!-- E1 → P2 (患者信息) -->
+    <line x1="160" y1="352" x2="225" y2="352" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="192" y="344" text-anchor="middle" font-size="11" fill="#e67e22">患者个人信息</text>
+
+    <!-- P2 → D2 (写入) -->
+    <line x1="335" y1="350" x2="600" y2="355" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="468" y="342" text-anchor="middle" font-size="11" fill="#e67e22">写入患者信息</text>
+
+    <!-- D2 → P2 (读取) -->
+    <line x1="600" y1="370" x2="335" y2="375" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="468" y="388" text-anchor="middle" font-size="11" fill="#e67e22">患者数据</text>
+
+    <!-- ============================================ -->
+    <!-- 第3行: E1 ↔ P3 ↔ D3                          -->
+    <!-- ============================================ -->
+
+    <!-- E1 → P3 (预约请求) -->
+    <line x1="160" y1="532" x2="225" y2="532" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="192" y="524" text-anchor="middle" font-size="11" fill="#e67e22">预约请求</text>
+
+    <!-- P3 → E1 (预约结果) -->
+    <line x1="225" y1="548" x2="160" y2="548" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="192" y="562" text-anchor="middle" font-size="11" fill="#e67e22">预约结果反馈</text>
+
+    <!-- P3 → D3 (写入) -->
+    <line x1="335" y1="530" x2="600" y2="535" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="468" y="522" text-anchor="middle" font-size="11" fill="#e67e22">写入预约记录</text>
+
+    <!-- D3 → P3 (读取) -->
+    <line x1="600" y1="550" x2="335" y2="555" stroke="#e67e22" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="468" y="568" text-anchor="middle" font-size="11" fill="#e67e22">查询预约记录</text>
+
+    <!-- ============================================ -->
+    <!-- 纵向: P1 → P3 (可用就诊时间)                  -->
+    <!-- 绕过 D 列右侧，走 x=745                         -->
+    <!-- ============================================ -->
+
+    <!-- P1 右侧 y=200 → 右移到 x=745 → 下到 y=520 → P3 右侧 -->
+    <!-- 文字标在竖线右侧，不重叠 -->
+    <path d="M 335 210 L 745 210 L 745 510 L 335 510"
+          fill="none" stroke="#8e44ad" stroke-width="2" marker-end="url(#a4)"/>
+    <text x="755" y="365" font-size="11" fill="#8e44ad">可用就</text>
+    <text x="755" y="380" font-size="11" fill="#8e44ad">诊时间</text>
+
+    <!-- ============================================ -->
+    <!-- 纵向: P3 → P1 (更新剩余号源)                   -->
+    <!-- 走 D 列和 E2 之间，x=790                        -->
+    <!-- ============================================ -->
+
+    <!-- P3 右侧 y=570 → 右移 x=790 → 上到 y=140 → P1 右侧 -->
+    <path d="M 335 570 L 790 570 L 790 145 L 335 145"
+          fill="none" stroke="#8e44ad" stroke-width="1.8" stroke-dasharray="6,3"
+          marker-end="url(#a4)"/>
+    <text x="800" y="365" font-size="11" fill="#8e44ad">更新剩余号源</text>
+
+    <!-- ============================================ -->
+    <!-- 纵向: P2 → P3 (患者信息确认)                   -->
+    <!-- P2 正下方直连 P3 正上方，同列无交叉             -->
+    <!-- 文字标在竖线左侧                              -->
+    <!-- ============================================ -->
+
+    <line x1="280" y1="415" x2="280" y2="485" stroke="#8e44ad" stroke-width="2" marker-end="url(#a4)"/>
+    <text x="265" y="455" text-anchor="end" font-size="11" fill="#8e44ad">患者信息确认</text>
+
+    <!-- ===== 图例 ===== -->
+    <g transform="translate(40, 675)">
+      <rect x="0" y="0" width="34" height="20" rx="2" fill="#fff" stroke="#333" stroke-width="1.8"/>
+      <text x="42" y="15" font-size="11" fill="#555">外部实体</text>
+      <circle cx="155" cy="10" r="11" fill="#e8f4fd" stroke="#4a90d9" stroke-width="1.8"/>
+      <text x="175" y="15" font-size="11" fill="#555">加工</text>
+      <line x1="260" y1="10" x2="292" y2="10" stroke="#4a90d9" stroke-width="1.8" marker-end="url(#a1)"/>
+      <text x="302" y="15" font-size="11" fill="#555">数据流</text>
+      <rect x="370" y="0" width="34" height="22" rx="2" fill="#fff" stroke="#333" stroke-width="1.8"/>
+      <line x1="370" y1="5" x2="404" y2="5" stroke="#333" stroke-width="1.2"/>
+      <text x="414" y="15" font-size="11" fill="#555">数据存储</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ 考点解析 ============ -->
+<div class="requirements">
+  <h3>DFD 核心考点</h3>
+  <table>
+    <tr style="background:#f8f9fa;">
+      <td style="font-weight:bold;">考点</td>
+      <td style="font-weight:bold;">答案</td>
+      <td style="font-weight:bold;">解析</td>
+    </tr>
+    <tr>
+      <td>DFD 中患者属于什么？</td>
+      <td style="color:#4a90d9; font-weight:bold;">外部实体</td>
+      <td>患者位于系统边界之外，是数据的源头和终点</td>
+    </tr>
+    <tr>
+      <td>外部实体有哪些？</td>
+      <td style="color:#4a90d9; font-weight:bold;">E1患者、E2医院管理员</td>
+      <td>管理员向系统发布专家信息，属于外部实体</td>
+    </tr>
+    <tr>
+      <td>数据存储有哪些？</td>
+      <td style="color:#4a90d9; font-weight:bold;">D1专家信息表<br>D2患者信息表<br>D3预约记录表</td>
+      <td>分别存储专家、患者、预约三类核心数据</td>
+    </tr>
+  </table>
+</div>
+
+</div>
+</body>
+</html>
